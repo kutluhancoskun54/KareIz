@@ -1,0 +1,15 @@
+runs/
+tools/
+__pycache__/
+*.pyc
+*.csv
+*.etl
+*.exe
+*.zip
+*.log
+*.txt
+*.html
+.env*
+.venv/
+.vscode/
+.idea/
