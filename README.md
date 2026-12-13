@@ -1,8 +1,27 @@
-# Kareİz
+# <img src="logo.png" width="42" alt=""> Kareİz
 
 Offline game performance reports for Windows 11. Compare frame pacing before and after a slowdown or reconnect, without sharing your game logs. [Türkçe kılavuz](TURKCE.md)
 
-## Quick start
+## Desktop preview · 0.2.0
+
+Launch KareIz.exe from a writable folder on Windows 11 x64, or run `python panel.py` from source. The portable build needs no Python installation. Use EN to switch language. Select System for a local sensor session or select a detected game. Refresh after starting a game. Other games can be selected by numeric PID. To analyse a completed PresentMon capture, choose Open CSV.
+
+Game mode needs the verified PresentMon binary in tools/ beside the executable and Windows ETW access. It does not request elevation automatically. If access is denied, use System or Open CSV. See the separate timed CLI workflow below for capture with a Windows prompt. Never disable security controls. The chart shows up to 60 samples. The right scale is FPS averaged over the last two seconds of available intervals. The left scale is percentage. Missing data stays blank. In the panel D and R place markers only when focused. Stop recording finalizes the local report. Sessions end after four hours at most.
+
+### Build from source
+
+Use Python 3.12 on Windows x64. Run these commands from the project folder.
+
+~~~powershell
+python -m venv tools/builder
+tools/builder/Scripts/python.exe -m pip install pyinstaller==6.22.3 pillow==13.0.0
+python -m unittest
+.\build.ps1
+~~~
+
+The build lands in tools/portable-*/dist. Use `KareIz.exe --self-test` for a hidden four-second system-only capture. The GUI live game path is experimental. A successful CSV import does not prove ETW access.
+
+## Command-line quick start
 
 Use 64-bit Python 3.12 on Windows. No pip packages required. Double-click **Baslat.cmd** and choose 1 for a synthetic demo, or run these commands from the project directory.
 
@@ -33,7 +52,7 @@ While the terminal is focused press D for a drop or R for a reconnect. No global
 - Presented FPS = 1000 / mean positive finite interval in ms. This measures submissions, not displayed frames. 1% low uses the mean of the slowest 1% rounded up, minimum 100 samples. P99 uses nearest rank. Menus and loading screens count.
 - Windows PDH samples CPU, System CPU, DPC, ISR, available memory and commit once per second. NVIDIA NVML device 0 supplies optional GPU utilization, temperature, VRAM and PCIe width. Missing metrics are omitted. Sensors alone cannot diagnose a cause.
 - Raw CSVs may identify the process and PID. Keep runs/ private. Reports contain numeric measurements and fixed labels. No telemetry, network requests or game modifications. Do not post local logs in issues.
-- Version 0.1.0 is experimental. CSV analysis and system counters have been tested separately. An end-to-end game capture needs validation on the target machine.
+- CSV analysis and system counters have been tested separately. An end-to-end game capture needs validation on the target machine.
 
 ## Contributing
 

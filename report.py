@@ -49,6 +49,13 @@ td:first-child,th:first-child{{text-align:left}}svg{{width:100%}}h2{{margin-top:
         html += '</svg><p>' + str(len(ms)) + tr(' kare aralığı. Çubukların üzerine gelerek FPS değerini görebilirsin. Menü ve Alt+Tab dahil olabilir.', ' present intervals. Hover over bars for FPS. Menus and focus changes may be included.') + '</p>'
     else:
         html += '<p>' + tr('Kare verisi yok. FPS hesaplanmadı.', 'No frame data. FPS unavailable.') + '</p>'
+    if frames:
+        slow = sum(v > 1000/60 for v in ms)
+        worst = max(range(len(ms)), key=ms.__getitem__)
+        html += '<h2>' + tr('Kare analizi', 'Frame analysis') + '</h2>'
+        html += '<p>' + tr('16,67 ms üzeri kare aralıkları', 'Intervals above 16.67 ms')
+        html += f'　{slow} / {len(ms)} ({100*slow/len(ms):.2f}%)</p>'
+        html += '<p>' + tr('En uzun aralık', 'Longest interval') + f'　{ms[worst]:.2f} ms · {seconds[worst]:.2f} s</p>'
     for t, key in marks:
         label = tr('FPS düşüşü', 'FPS drop') if key == 'd' else tr('Yeniden bağlantı', 'Reconnect')
         html += f'<p>{t:.1f} s · {label}'
@@ -60,9 +67,9 @@ td:first-child,th:first-child{{text-align:left}}svg{{width:100%}}h2{{margin-top:
         html += '</p>'
     if rows:
         html += '<h2>' + tr('Sistem ölçümleri', 'System samples') + '</h2><table><tr><th>' + tr('Sayaç', 'Counter') + '</th><th>n</th><th>Min</th><th>' + tr('Ort.', 'Avg') + '</th><th>Max</th></tr>'
-        for k in [*COUNTERS, *GPU]:
+        for k in [*COUNTERS, *GPU, 'ram_pct']:
             a = [r[k] for r in rows if k in r]
             if a:
                 html += f'<tr><td>{k}</td><td>{len(a)}</td><td>{min(a):.2f}</td><td>{fmean(a):.2f}</td><td>{max(a):.2f}</td></tr>'
         html += '</table>'
-    return html + '<p>Kareİz · 0.1.0</p></html>'
+    return html + '<p>Kareİz · 0.2.0 preview</p></html>'
